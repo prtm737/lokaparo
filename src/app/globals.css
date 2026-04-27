@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --muga-gold: 201, 151, 58;
+    --gamusa-red: 192, 57, 43;
+    --page-bg: 250, 247, 242;
+  }
+
+  body {
+    @apply bg-page-bg text-text-primary font-sans antialiased;
+    line-height: 1.7;
+    cursor: default;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif tracking-tight;
+    line-height: 1.1;
+  }
+  
+  /* Focus visible outlines */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-gamusa-red ring-offset-2 ring-offset-page-bg;
+  }
+}
+
+@layer components {
+  .container-custom {
+    @apply max-w-[1440px] mx-auto px-6 md:px-16;
+  }
+
+  .card-premium {
+    @apply bg-white border border-neutral-border-default shadow-card rounded-xl transition-all duration-500 overflow-hidden;
+  }
+  
+  .card-premium:hover {
+    @apply border-gamusa-border shadow-card-hover -translate-y-1;
+  }
+
+  .btn-premium {
+    @apply relative inline-flex items-center justify-center px-8 py-4 font-sans text-[14px] font-medium uppercase tracking-widest transition-all duration-300 overflow-hidden;
+  }
+
+  .text-assamese {
+    @apply font-assamese text-gamusa-red;
+    font-size: 0.8em;
+  }
+  
+  .heading-hero {
+    @apply text-5xl md:text-7xl lg:text-[84px] font-medium leading-[0.95];
+  }
+  
+  .heading-section {
+    @apply text-4xl md:text-5xl lg:text-6xl font-medium;
+  }
+  
+  .heading-card {
+    @apply text-xl md:text-2xl font-medium;
+  }
+
+  .label-caps {
+    @apply font-sans uppercase text-[11px] md:text-[13px] tracking-[0.2em] font-medium;
+  }
+
+  .glass-panel {
+    @apply bg-white/70 backdrop-blur-md border border-white/20;
+  }
+}
+
+/* Custom transitions and effects */
+.hover-reveal {
+  @apply transition-all duration-700 ease-[cubic-bezier(0.23,1,0.32,1)];
+}
+
+.mask-fade-bottom {
+  mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
